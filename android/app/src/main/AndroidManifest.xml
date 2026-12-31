@@ -12,6 +12,11 @@
          Restricted mode off, makes one; the app itself goes online for nothing -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Optional USB host support so non-USB devices can still install -->
+    <uses-feature
+        android:name="android.hardware.usb.host"
+        android:required="false" />
+
     <application
         android:name=".ProCraftApplication"
         android:allowBackup="false"
@@ -35,6 +40,13 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Huion RTS-300 USB attach filter -->
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/device_filter" />
             <!-- a file opened with the app, or shared to it: artworks, packages and pictures go to the gallery -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
